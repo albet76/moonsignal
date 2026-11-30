@@ -1,4 +1,8 @@
 ///|
+/// The first MoonSignal wire version.
+pub let wire_version : Byte = 1
+
+///|
 pub struct Reader {
   priv input : Bytes
   priv mut offset : Int32
@@ -73,13 +77,13 @@ fn read_public(reader : Reader) -> Bytes raise @crypto.SignalError {
 
 ///|
 fn prefix(kind : Byte) -> Bytes {
-  Bytes::makei(2, i => if i == 0 { @moonsignal.wire_version } else { kind })
+  Bytes::makei(2, i => if i == 0 { wire_version } else { kind })
 }
 
 ///|
 fn Reader::prefix(self : Reader, kind : Byte) -> Unit raise @crypto.SignalError {
   let version = self.byte()
-  guard version == @moonsignal.wire_version else {
+  guard version == wire_version else {
     raise @crypto.UnsupportedVersion(version)
   }
   guard self.byte() == kind else {

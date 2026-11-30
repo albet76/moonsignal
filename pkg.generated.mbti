@@ -1,6 +1,13 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "albet76/moonsignal"
 
+import {
+  "albet76/moonsignal/crypto",
+  "albet76/moonsignal/session",
+  "albet76/moonsignal/wire",
+  "albet76/moonsignal/x3dh",
+}
+
 // Values
 pub let wire_version : Byte
 
@@ -9,5 +16,24 @@ pub let wire_version : Byte
 // Types and methods
 
 // Type aliases
+pub using @crypto {type DhKeyPair}
+
+pub using @session {type InitialMessage}
+
+pub using @session {type MemoryStore}
+
+pub using @wire {type PreKeyBundle}
+
+pub using @x3dh {type ResponderKeys}
+
+pub using @session {type Session}
+
+pub using @crypto {type SignalError}
+
+pub using @wire {type SignalMessage}
+
+pub using @crypto {trait CryptoRng}
+
+pub using @session {trait Store}
 
 // Traits

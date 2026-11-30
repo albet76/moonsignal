@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "albet76/moonsignal/examples/alice_bob_chat"
+
+// Values
+
+// Errors
+
+// Types and methods
+type DemoRng
+
+// Type aliases
+
+// Traits

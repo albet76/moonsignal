@@ -1,0 +1,6 @@
+import {
+  "albet76/moonsignal",
+  "albet76/moonsignal/crypto",
+}
+
+pkgtype(kind: "executable")

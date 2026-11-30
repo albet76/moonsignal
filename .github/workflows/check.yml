@@ -46,6 +46,8 @@ jobs:
           moon update
           moon check --deny-warn --target all
           moon test --target all
+      - name: Run the Alice and Bob example
+        run: moon run examples/alice_bob_chat
       - name: Verify formatting and generated interfaces
         shell: bash
         run: |

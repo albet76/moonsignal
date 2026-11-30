@@ -13,6 +13,8 @@ pub fn encode_public(Bytes) -> Bytes raise @crypto.SignalError
 
 pub let max_ciphertext : Int32
 
+pub let wire_version : Byte
+
 // Errors
 
 // Types and methods
