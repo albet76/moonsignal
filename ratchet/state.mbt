@@ -17,6 +17,7 @@ priv struct CoreState {
 ///|
 pub struct RatchetState {
   priv mut core : CoreState
+  priv skipped : Map[SkippedKeyId, Bytes]
 }
 
 ///|
@@ -37,6 +38,7 @@ pub fn RatchetState::init_alice(
       receiving: None,
       previous: 0,
     },
+    skipped: {},
   }
 }
 
@@ -55,6 +57,7 @@ pub fn RatchetState::init_bob(
       receiving: None,
       previous: 0,
     },
+    skipped: {},
   }
 }
 
@@ -95,21 +98,41 @@ pub fn RatchetState::decrypt(
 ) -> Bytes raise @crypto.SignalError {
   let core = self.core
   let header = message.header
+  guard header.number >= 0 && header.number < 2147483647 && header.previous >= 0 else {
+    raise @crypto.InvalidWireFormat("invalid ratchet counter")
+  }
+  let id = (header.dh, header.number)
+  if self.skipped.get(id) is Some(key) {
+    let plaintext = decrypt_payload(key, message, ad)
+    self.skipped.remove(id)
+    return plaintext
+  }
+  let pending = []
+  let already_stored = self.skipped.length()
   let step_dh = core.remote != Some(header.dh)
   let (root, chain) = if step_dh {
+    if (core.remote, core.receiving) is (Some(old_dh), Some(old_chain)) {
+      ignore(
+        old_chain.skip_until(old_dh, header.previous, pending, already_stored),
+      )
+    } else {
+      guard header.previous == 0 else {
+        raise @crypto.InvalidWireFormat("missing previous receiving chain")
+      }
+    }
     let (root, key) = kdf_rk(core.root, core.own_key.agree(header.dh))
     (root, { key, index: 0, })
   } else {
     guard core.receiving is Some(chain) else { raise @crypto.MissingChain }
     (core.root, chain)
   }
-  guard header.number >= chain.index else {
-    raise @crypto.DuplicateMessage(header.number)
-  }
-  guard header.number == chain.index else {
-    raise @crypto.InvalidWireFormat("message is out of order")
-  }
-  let (next, message_key) = chain.advance()
+  let ready = chain.skip_until(
+    header.dh,
+    header.number,
+    pending,
+    already_stored,
+  )
+  let (next, message_key) = ready.advance()
   let plaintext = decrypt_payload(message_key, message, ad)
   let updated = { ..core, receiving: Some(next), }
   self.core = if step_dh {
@@ -125,6 +148,10 @@ pub fn RatchetState::decrypt(
     }
   } else {
     updated
+  }
+  for pair in pending {
+    let (id, key) = pair
+    self.skipped[id] = key
   }
   plaintext
 }

@@ -15,6 +15,10 @@ pub fn kdf_ck(Bytes) -> (Bytes, Bytes) raise @crypto.SignalError
 
 pub fn kdf_rk(Bytes, Bytes) -> (Bytes, Bytes) raise @crypto.SignalError
 
+pub let max_skip : Int32
+
+pub let max_stored_skipped_keys : Int32
+
 // Errors
 
 // Types and methods
@@ -25,6 +29,7 @@ pub fn RatchetState::decrypt(Self, @wire.SignalMessage, Bytes, &@crypto.CryptoRn
 pub fn RatchetState::encrypt(Self, Bytes, Bytes) -> @wire.SignalMessage raise @crypto.SignalError
 pub fn RatchetState::init_alice(Bytes, Bytes, &@crypto.CryptoRng) -> Self raise @crypto.SignalError
 pub fn RatchetState::init_bob(Bytes, @crypto.DhKeyPair) -> Self raise @crypto.SignalError
+pub fn RatchetState::skipped_key_count(Self) -> Int32
 
 // Type aliases
 
