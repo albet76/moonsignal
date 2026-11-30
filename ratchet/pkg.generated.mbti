@@ -29,7 +29,9 @@ pub fn RatchetState::decrypt(Self, @wire.SignalMessage, Bytes, &@crypto.CryptoRn
 pub fn RatchetState::encrypt(Self, Bytes, Bytes) -> @wire.SignalMessage raise @crypto.SignalError
 pub fn RatchetState::init_alice(Bytes, Bytes, &@crypto.CryptoRng) -> Self raise @crypto.SignalError
 pub fn RatchetState::init_bob(Bytes, @crypto.DhKeyPair) -> Self raise @crypto.SignalError
+pub fn RatchetState::restore(Bytes) -> Self raise @crypto.SignalError
 pub fn RatchetState::skipped_key_count(Self) -> Int32
+pub fn RatchetState::snapshot(Self) -> Bytes raise @crypto.SignalError
 
 // Type aliases
 
