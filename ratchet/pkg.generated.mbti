@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "albet76/moonsignal/ratchet"
+
+import {
+  "albet76/moonsignal/crypto",
+  "albet76/moonsignal/wire",
+}
+
+// Values
+pub fn decrypt_payload(Bytes, @wire.SignalMessage, Bytes) -> Bytes raise @crypto.SignalError
+
+pub fn encrypt_payload(Bytes, Bytes, Bytes, @wire.SignalHeader) -> @wire.SignalMessage raise @crypto.SignalError
+
+pub fn kdf_ck(Bytes) -> (Bytes, Bytes) raise @crypto.SignalError
+
+pub fn kdf_rk(Bytes, Bytes) -> (Bytes, Bytes) raise @crypto.SignalError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
