@@ -18,6 +18,13 @@ pub fn kdf_rk(Bytes, Bytes) -> (Bytes, Bytes) raise @crypto.SignalError
 // Errors
 
 // Types and methods
+pub struct RatchetState {
+  // private fields
+}
+pub fn RatchetState::decrypt(Self, @wire.SignalMessage, Bytes, &@crypto.CryptoRng) -> Bytes raise @crypto.SignalError
+pub fn RatchetState::encrypt(Self, Bytes, Bytes) -> @wire.SignalMessage raise @crypto.SignalError
+pub fn RatchetState::init_alice(Bytes, Bytes, &@crypto.CryptoRng) -> Self raise @crypto.SignalError
+pub fn RatchetState::init_bob(Bytes, @crypto.DhKeyPair) -> Self raise @crypto.SignalError
 
 // Type aliases
 
