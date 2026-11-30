@@ -1,0 +1,73 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "albet76/moonsignal/wire"
+
+import {
+  "albet76/moonsignal/crypto",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn counter(Int32) -> Bytes raise @crypto.SignalError
+
+pub fn encode_public(Bytes) -> Bytes raise @crypto.SignalError
+
+pub let max_ciphertext : Int32
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct PreKeyBundle {
+  identity : Bytes
+  signed : PublicPreKey
+  signature : Bytes
+  one_time : PublicPreKey?
+}
+pub fn PreKeyBundle::decode(Bytes) -> Self raise @crypto.SignalError
+pub fn PreKeyBundle::encode(Self) -> Bytes raise @crypto.SignalError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PreKeyMessage {
+  identity : Bytes
+  ephemeral : Bytes
+  signed_id : Int32
+  one_time_id : Int32?
+}
+pub fn PreKeyMessage::decode(Bytes) -> Self raise @crypto.SignalError
+pub fn PreKeyMessage::encode(Self) -> Bytes raise @crypto.SignalError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PublicPreKey {
+  id : Int32
+  key : Bytes
+}
+
+pub struct Reader {
+  // private fields
+}
+pub fn Reader::byte(Self) -> Byte raise @crypto.SignalError
+pub fn Reader::counter(Self) -> Int32 raise @crypto.SignalError
+pub fn Reader::finish(Self) -> Unit raise @crypto.SignalError
+pub fn Reader::new(Bytes) -> Self
+pub fn Reader::take(Self, Int32) -> Bytes raise @crypto.SignalError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SignalHeader {
+  dh : Bytes
+  previous : Int32
+  number : Int32
+}
+pub fn SignalHeader::encode(Self) -> Bytes raise @crypto.SignalError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SignalMessage {
+  header : SignalHeader
+  ciphertext : Bytes
+  tag : Bytes
+}
+pub fn SignalMessage::decode(Bytes) -> Self raise @crypto.SignalError
+pub fn SignalMessage::encode(Self) -> Bytes raise @crypto.SignalError
+
+// Type aliases
+
+// Traits
