@@ -1,0 +1,6 @@
+MoonSignal
+Copyright 2026 MoonSignal contributors
+
+The implementation follows public specifications for XEdDSA, X3DH, and
+Double Ratchet from https://signal.org/docs/, and RFCs 5869 and 7748.
+See testdata/vectors/SOURCES.md for the sources of test data as it is added.
