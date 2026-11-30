@@ -1,0 +1,61 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "albet76/moonsignal/crypto"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn aes256_cbc_decrypt(Bytes, Bytes, Bytes) -> Bytes raise SignalError
+
+pub fn aes256_cbc_encrypt(Bytes, Bytes, Bytes) -> Bytes raise SignalError
+
+pub fn ct_eq(Bytes, Bytes) -> Bool
+
+pub fn hkdf_sha256(Bytes, Bytes, Bytes, Int32) -> Bytes raise SignalError
+
+pub fn hmac_sha256(Bytes, Bytes) -> Bytes
+
+pub fn random_bytes(&CryptoRng, Int32) -> Bytes raise SignalError
+
+pub fn sha256(Bytes) -> Bytes
+
+pub fn sha512(Bytes) -> Bytes
+
+pub fn zeroize(FixedArray[Byte]) -> Unit
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror SignalError {
+  InvalidKeyLength(expected~ : Int32, actual~ : Int32)
+  InvalidPublicKey
+  InvalidSignature
+  InvalidMac
+  InvalidPadding
+  InvalidCiphertext
+  InvalidWireFormat(String)
+  DuplicateMessage(Int32)
+  MaxSkipExceeded(requested~ : Int32, limit~ : Int32)
+  MissingChain
+  InvalidPreKey
+  KeyNotFound(Int32)
+  SessionNotFound(String)
+  UnsupportedVersion(Byte)
+}
+
+// Types and methods
+pub struct DhKeyPair {
+  public : Bytes
+  // private fields
+}
+pub fn DhKeyPair::agree(Self, Bytes) -> Bytes raise SignalError
+pub fn DhKeyPair::from_secret(Bytes) -> Self raise SignalError
+pub fn DhKeyPair::generate(&CryptoRng) -> Self raise SignalError
+pub fn DhKeyPair::secret(Self) -> Bytes
+
+// Type aliases
+
+// Traits
+pub(open) trait CryptoRng {
+  fn fill_bytes(Self, FixedArray[Byte]) -> Unit raise SignalError
+}
