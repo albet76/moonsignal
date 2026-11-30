@@ -43,6 +43,7 @@ jobs:
         shell: bash
         run: |
           moon version --all
+          moon update
           moon check --deny-warn --target all
           moon test --target all
       - name: Verify formatting and generated interfaces
