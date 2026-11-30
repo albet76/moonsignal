@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "albet76/moonsignal/x3dh"
+
+import {
+  "albet76/moonsignal/crypto",
+  "albet76/moonsignal/wire",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn initiate(@crypto.DhKeyPair, @wire.PreKeyBundle, &@crypto.CryptoRng) -> (X3dhOutput, @wire.PreKeyMessage) raise @crypto.SignalError
+
+// Errors
+
+// Types and methods
+pub struct ResponderKeys {
+  // private fields
+}
+pub fn ResponderKeys::add_one_time(Self, Int32, @crypto.DhKeyPair) -> Unit raise @crypto.SignalError
+pub fn ResponderKeys::bundle(Self, Int32?) -> @wire.PreKeyBundle raise @crypto.SignalError
+pub fn ResponderKeys::consume_one_time(Self, @wire.PreKeyMessage) -> Unit raise @crypto.SignalError
+pub fn ResponderKeys::identity_public(Self) -> Bytes
+pub fn ResponderKeys::new(@crypto.DhKeyPair, Int32, @crypto.DhKeyPair, &@crypto.CryptoRng) -> Self raise @crypto.SignalError
+pub fn ResponderKeys::respond(Self, @wire.PreKeyMessage) -> X3dhOutput raise @crypto.SignalError
+pub fn ResponderKeys::signed_key(Self) -> @crypto.DhKeyPair
+
+#derive(Eq, @debug.Debug)
+pub struct X3dhOutput {
+  secret : Bytes
+  associated_data : Bytes
+}
+
+// Type aliases
+
+// Traits
