@@ -29,4 +29,16 @@ fn main {
     let signature = @crypto.xeddsa_sign(key, message, FixtureRng::{ })
     println("xeddsa \{hex(key.public)} \{hex(message)} \{hex(signature)}")
   }
+
+  let alice = @crypto.DhKeyPair::from_secret(Bytes::make(32, b'\x91'))
+  let bob = @crypto.DhKeyPair::from_secret(Bytes::make(32, b'\x11'))
+  let fingerprint = @wire.SafetyNumber::new(
+    b"alice",
+    alice.public,
+    b"bob",
+    bob.public,
+  )
+  println(
+    "fingerprint \{hex(alice.public)} \{hex(bob.public)} \{fingerprint.display()} \{hex(fingerprint.scan_payload())}",
+  )
 }

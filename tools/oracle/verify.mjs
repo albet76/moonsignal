@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { PublicKey } from '@signalapp/libsignal-client';
+import { Fingerprint, PublicKey } from '@signalapp/libsignal-client';
 
 const repository = fileURLToPath(new URL('../..', import.meta.url));
 const result = spawnSync('moon', ['run', 'tools/oracle'], {
@@ -11,6 +11,7 @@ const result = spawnSync('moon', ['run', 'tools/oracle'], {
 if (result.error) throw result.error;
 assert.equal(result.status, 0, result.stderr);
 const fixtures = result.stdout.trim().split(/\r?\n/);
+const fingerprintLine = fixtures.pop();
 assert.equal(fixtures.length, 2, 'expected both XEdDSA sign branches');
 
 for (const line of fixtures) {
@@ -28,3 +29,12 @@ for (const line of fixtures) {
   assert.equal(publicKey.verify(changed, signed), false);
 }
 console.log('libsignal accepted both MoonSignal XEdDSA fixtures and rejected the altered messages.');
+
+const [kind, alice, bob, display, scan] = fingerprintLine.split(' ');
+assert.equal(kind, 'fingerprint');
+const aliceKey = PublicKey.deserialize(Buffer.from('05' + alice, 'hex'));
+const bobKey = PublicKey.deserialize(Buffer.from('05' + bob, 'hex'));
+const expected = Fingerprint.new(5200, 2, Buffer.from('alice'), aliceKey, Buffer.from('bob'), bobKey);
+assert.equal(display, expected.displayableFingerprint().toString());
+assert.equal(scan, Buffer.from(expected.scannableFingerprint().toBuffer()).toString('hex'));
+console.log('libsignal matched the 60-digit and binary safety-number fixtures.');

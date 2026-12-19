@@ -64,6 +64,14 @@ pub fn Reader::finish(Self) -> Unit raise @crypto.SignalError
 pub fn Reader::new(Bytes) -> Self
 pub fn Reader::take(Self, Int32) -> Bytes raise @crypto.SignalError
 
+pub struct SafetyNumber {
+  // private fields
+}
+pub fn SafetyNumber::display(Self) -> String
+pub fn SafetyNumber::matches_scan(Self, Bytes) -> Bool raise @crypto.SignalError
+pub fn SafetyNumber::new(Bytes, Bytes, Bytes, Bytes) -> Self raise @crypto.SignalError
+pub fn SafetyNumber::scan_payload(Self) -> Bytes
+
 #derive(Eq, @debug.Debug)
 pub(all) struct SignalHeader {
   dh : Bytes
