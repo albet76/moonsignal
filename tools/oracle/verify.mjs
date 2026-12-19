@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { Fingerprint, PublicKey } from '@signalapp/libsignal-client';
 import { runGroupReference } from './group_reference.mjs';
+import { verifyHandshakes, verifyFrames } from './handshake_reference.mjs';
 
 const repository = fileURLToPath(new URL('../..', import.meta.url));
 const result = spawnSync('moon', ['run', 'tools/oracle'], {
@@ -12,6 +13,10 @@ const result = spawnSync('moon', ['run', 'tools/oracle'], {
 if (result.error) throw result.error;
 assert.equal(result.status, 0, result.stderr);
 const fixtures = result.stdout.trim().split(/\r?\n/);
+const extra = fixtures.splice(4);
+verifyHandshakes(extra.filter(line => line.startsWith('handshake ')));
+verifyFrames(extra.filter(line => line.startsWith('frame ')));
+assert.equal(extra.length, 16);
 const groupLine = fixtures.pop();
 const fingerprintLine = fixtures.pop();
 assert.equal(fixtures.length, 2, 'expected both XEdDSA sign branches');

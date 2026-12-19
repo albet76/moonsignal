@@ -42,4 +42,6 @@ fn main {
     "fingerprint \{hex(alice.public)} \{hex(bob.public)} \{fingerprint.display()} \{hex(fingerprint.scan_payload())}",
   )
   group_fixture(GroupFixtureRng::{ counter: 0, })
+  handshake_fixtures()
+  frame_fixtures()
 }

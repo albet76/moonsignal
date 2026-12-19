@@ -1,7 +1,10 @@
 import {
   "albet76/moonsignal/crypto",
   "albet76/moonsignal/group",
+  "albet76/moonsignal/pqxdh",
+  "albet76/moonsignal/ratchet",
   "albet76/moonsignal/wire",
+  "albet76/moonsignal/x3dh",
 }
 
 pkgtype(kind: "executable")
