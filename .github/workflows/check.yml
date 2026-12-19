@@ -39,13 +39,14 @@ jobs:
         uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
         with:
           arch: x64
-      - name: Check and test all four targets
+      - name: Check, build and test all four targets
         shell: bash
         run: |
           moon version --all
           moon update
           moon check --deny-warn --target all
-          moon test --target all
+          moon build --deny-warn --target all
+          moon test --deny-warn --target all
       - name: Run the one-to-one and group examples
         run: |
           moon run examples/alice_bob_chat
@@ -62,17 +63,54 @@ jobs:
           git diff --exit-code
           pending_interfaces=$(git ls-files --others --exclude-standard -- ':(glob)**/pkg.generated.mbti')
           test -z "$pending_interfaces"
-      - name: Check release archive and private-file exclusions
+      - name: Inspect the release ZIP and test its README in a fresh module
         if: runner.os == 'Linux'
         shell: bash
         run: |
-          moon package --list > "$RUNNER_TEMP/moonsignal-package-files"
-          git -c core.quotePath=false ls-files > "$RUNNER_TEMP/moonsignal-tracked-files"
-          if grep -Ei '(^|/)(plan\.md|[^/]*(计划书|申报书)[^/]*|node_modules)(/|$)' \
-              "$RUNNER_TEMP/moonsignal-package-files" "$RUNNER_TEMP/moonsignal-tracked-files"; then
-            exit 1
-          fi
           moon package
+          version=$(sed -n 's/^version = "\([^"]*\)"$/\1/p' moon.mod)
+          test -n "$version"
+          archive="_build/publish/albet76-moonsignal-$version.zip"
+          review=$(mktemp -d "$RUNNER_TEMP/moonsignal.XXXXXXXX")
+          python3 -X utf8 - "$archive" "$review/module" <<'PY'
+          import re
+          import subprocess
+          import sys
+          from zipfile import ZipFile
+
+          paths = subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8")
+          tracked = set(paths.rstrip("\0").split("\0"))
+          required = {"moon.mod", "LICENSE", "NOTICE", "README.md", "README.mbt.md"}
+          private = re.compile(r"计划书|申报书|(^|/)(plan\.md|node_modules|\.local|\.env(\..*)?)(/|$)", re.I)
+          with ZipFile(sys.argv[1]) as archive:
+              files = {entry.filename for entry in archive.infolist() if not entry.is_dir()}
+              forbidden = {path for path in files | tracked if private.search(path)}
+              forbidden.update(path for path in files if path.startswith("tools/oracle/"))
+              if forbidden:
+                  sys.exit(f"Private or development files found: {sorted(forbidden)}")
+              if required - files:
+                  sys.exit(f"Missing release files: {sorted(required - files)}")
+              if files - tracked:
+                  sys.exit(f"Untracked release files: {sorted(files - tracked)}")
+              print(f"Checked {len(files)} packaged files against {len(tracked)} tracked paths.")
+              archive.extractall(sys.argv[2])
+          PY
+          cd "$review"
+          mkdir consumer
+          echo 'members = ["consumer", "module"]' > moon.work
+          cat > consumer/moon.mod <<EOF
+          name = "local/consumer"
+          version = "0.0.1"
+          import { "albet76/moonsignal@$version" }
+          EOF
+          awk '/^```moon\.pkg$/ {copy=1; next} /^```$/ {copy=0} copy' \
+            module/README.mbt.md > consumer/moon.pkg
+          test -s consumer/moon.pkg
+          awk '/^```mbt check$/ {copy=1; next} /^```$/ {copy=0} copy' \
+            module/README.mbt.md > consumer/chat_test.mbt
+          grep -q '^test ' consumer/chat_test.mbt
+          moon check --deny-warn --target all consumer
+          moon test --deny-warn --target all consumer/chat_test.mbt
 
   libsignal-oracle:
     runs-on: ubuntu-latest
@@ -89,7 +127,7 @@ jobs:
           set -o pipefail
           curl --retry 3 -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
-      - name: Compare signatures with official libsignal
+      - name: Compare signatures, safety numbers and group behavior with official libsignal
         run: |
           moon update
           npm ci --prefix tools/oracle --ignore-scripts

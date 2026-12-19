@@ -1,13 +1,46 @@
-# MoonSignal executable examples
+# MoonSignal
 
-The examples inject a deterministic RNG so that tests are repeatable. In an
-application, supply a cryptographically secure RNG and trusted peer identities.
-The group examples carry distributions directly between test participants.
-Applications transport those distributions over authenticated, confidential
-pairwise sessions.
+MoonSignal is a pure MoonBit library for asynchronous encrypted sessions and
+group messaging. You provide trusted peer identities, a cryptographically
+secure random source, transport and durable storage. The examples use
+predictable test bytes. Never use `ExampleRng` for real keys.
 
-Applications provide trusted peer identity keys and a cryptographically secure
-random source. This executable example uses a deterministic source for testing.
+## Try it in another module
+
+For the published release, run `moon add albet76/moonsignal@0.2.0` from your
+module. To try a checkout before publication, put `consumer` and `moonsignal`
+side by side, write `members = ["consumer", "moonsignal"]` in their parent's
+`moon.work` and add `import { "albet76/moonsignal@0.2.0" }` to the consumer's
+`moon.mod`. In an empty consumer package, put the following imports in `moon.pkg`.
+
+```moon.pkg
+import {
+  "albet76/moonsignal",
+  "albet76/moonsignal/crypto",
+  "albet76/moonsignal/group",
+  "albet76/moonsignal/pqxdh",
+  "albet76/moonsignal/ratchet",
+  "albet76/moonsignal/wire",
+} for "test"
+```
+
+Copy the MoonBit block below into `chat_test.mbt` and run `moon test --target wasm`.
+The examples cover four integration paths. CI runs them again from the release
+ZIP using this import list in an independent module.
+
+| Goal | Start here | Responsibility of the application |
+| --- | --- | --- |
+| Send to an offline peer | `Session::start` and `Session::accept` | Authenticate the peer and keep replay records when reusing prekeys. |
+| Add ML-KEM-1024 | `Session::start_pq` and `Session::accept_pq` | Save prekey consumption and the accepted session together. Protect snapshots against disclosure and rollback. |
+| Hide ratchet headers | `HeaderRatchet` | Agree on the mode before starting the ratchet. Compare Safety Numbers over a trusted channel. |
+| Rotate a group sender key | `Sender::rotate` and `Receiver::install` | Deliver each distribution over confidential, authenticated pairwise sessions to current members only. |
+
+MoonSignal uses its own framing and KDF labels. Peers must use the same
+profile. XEdDSA signing uses variable-time BigInt arithmetic and needs
+hardening and independent review before production use.
+See the [protocol references and compatibility limits](https://github.com/albet76/moonsignal#scope-and-verification).
+
+## Executable examples
 
 ```mbt check
 ///|
@@ -48,7 +81,7 @@ test "exchange an authenticated message" {
 }
 
 ///|
-test "accept a PQXDH first message with one-time curve and KEM prekeys" {
+test "restore a PQXDH session with an outstanding delayed message" {
   let rng : &@moonsignal.CryptoRng = ExampleRng::{ call: 0, }
   let alice = @moonsignal.DhKeyPair::generate(rng)
   let bob = @moonsignal.DhKeyPair::generate(rng)
@@ -71,7 +104,12 @@ test "accept a PQXDH first message with one-time curve and KEM prekeys" {
     rng,
   )
   assert_eq(opened, b"hybrid hello")
-  assert_eq(sender.decrypt(recipient.encrypt(b"confirmed"), rng), b"confirmed")
+  let delayed = sender.encrypt(b"first")
+  let next = sender.encrypt(b"second")
+  assert_eq(recipient.decrypt(next, rng), b"second")
+  let restored = @moonsignal.Session::restore(recipient.snapshot())
+  assert_eq(restored.decrypt(delayed, rng), b"first")
+  assert_eq(sender.decrypt(restored.encrypt(b"confirmed"), rng), b"confirmed")
 }
 
 ///|
