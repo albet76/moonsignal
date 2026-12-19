@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "albet76/moonsignal/tools/oracle"
+
+// Values
+
+// Errors
+
+// Types and methods
+type FixtureRng
+
+// Type aliases
+
+// Traits

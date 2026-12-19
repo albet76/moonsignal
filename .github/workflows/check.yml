@@ -54,3 +54,24 @@ jobs:
           moon fmt --check
           moon info
           git diff --exit-code
+
+  libsignal-oracle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install MoonBit
+        shell: bash
+        run: |
+          set -o pipefail
+          curl --retry 3 -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Compare signatures with official libsignal
+        run: |
+          moon update
+          npm ci --prefix tools/oracle --ignore-scripts
+          npm test --prefix tools/oracle

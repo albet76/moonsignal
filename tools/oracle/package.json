@@ -1,0 +1,10 @@
+{
+  "name": "moonsignal-oracle",
+  "private": true,
+  "scripts": {
+    "test": "node verify.mjs"
+  },
+  "dependencies": {
+    "@signalapp/libsignal-client": "0.110.0"
+  }
+}
