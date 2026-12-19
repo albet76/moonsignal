@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "albet76/moonsignal/sim"
+
+import {
+  "albet76/moonsignal/crypto",
+}
+
+// Values
+pub fn run_scenario(UInt32) -> Bytes raise @crypto.SignalError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

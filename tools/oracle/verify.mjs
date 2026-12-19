@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { Fingerprint, PublicKey } from '@signalapp/libsignal-client';
+import { runGroupReference } from './group_reference.mjs';
 
 const repository = fileURLToPath(new URL('../..', import.meta.url));
 const result = spawnSync('moon', ['run', 'tools/oracle'], {
@@ -11,6 +12,7 @@ const result = spawnSync('moon', ['run', 'tools/oracle'], {
 if (result.error) throw result.error;
 assert.equal(result.status, 0, result.stderr);
 const fixtures = result.stdout.trim().split(/\r?\n/);
+const groupLine = fixtures.pop();
 const fingerprintLine = fixtures.pop();
 assert.equal(fixtures.length, 2, 'expected both XEdDSA sign branches');
 
@@ -38,3 +40,6 @@ const expected = Fingerprint.new(5200, 2, Buffer.from('alice'), aliceKey, Buffer
 assert.equal(display, expected.displayableFingerprint().toString());
 assert.equal(scan, Buffer.from(expected.scannableFingerprint().toBuffer()).toString('hex'));
 console.log('libsignal matched the 60-digit and binary safety-number fixtures.');
+
+assert.equal(groupLine, await runGroupReference());
+console.log('libsignal matched group delivery order and membership rotation outcomes.');
