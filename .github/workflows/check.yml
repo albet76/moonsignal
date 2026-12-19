@@ -50,6 +50,10 @@ jobs:
         run: |
           moon run examples/alice_bob_chat
           moon run examples/group_sender_keys
+      - name: Run benchmarks on the Wasm backend
+        if: runner.os == 'Linux'
+        run: moon bench --release --target wasm bench/protocol
+
       - name: Verify formatting and generated interfaces
         shell: bash
         run: |
