@@ -22,6 +22,17 @@ pub let max_stored_skipped_keys : Int32
 // Errors
 
 // Types and methods
+pub struct HeaderRatchet {
+  // private fields
+}
+pub fn HeaderRatchet::decrypt(Self, @wire.HeaderMessage, Bytes, &@crypto.CryptoRng) -> Bytes raise @crypto.SignalError
+pub fn HeaderRatchet::encrypt(Self, Bytes, Bytes, &@crypto.CryptoRng) -> @wire.HeaderMessage raise @crypto.SignalError
+pub fn HeaderRatchet::init_alice(Bytes, Bytes, &@crypto.CryptoRng) -> Self raise @crypto.SignalError
+pub fn HeaderRatchet::init_bob(Bytes, @crypto.DhKeyPair) -> Self raise @crypto.SignalError
+pub fn HeaderRatchet::restore(Bytes) -> Self raise @crypto.SignalError
+pub fn HeaderRatchet::skipped_key_count(Self) -> Int32
+pub fn HeaderRatchet::snapshot(Self) -> Bytes raise @crypto.SignalError
+
 pub struct RatchetState {
   // private fields
 }
