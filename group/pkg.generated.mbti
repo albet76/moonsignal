@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "albet76/moonsignal/group"
+
+import {
+  "albet76/moonsignal/crypto",
+  "albet76/moonsignal/wire",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Receiver {
+  // private fields
+}
+pub fn Receiver::decrypt(Self, @wire.GroupMessage) -> Bytes raise @crypto.SignalError
+pub fn Receiver::install(Self, @wire.SenderKeyDistribution) -> Unit raise @crypto.SignalError
+pub fn Receiver::new(Bytes, @wire.SenderKeyDistribution) -> Self raise @crypto.SignalError
+pub fn Receiver::skipped_key_count(Self) -> Int32
+
+pub struct Sender {
+  // private fields
+}
+pub fn Sender::distribution(Self) -> @wire.SenderKeyDistribution
+pub fn Sender::encrypt(Self, Bytes, &@crypto.CryptoRng) -> @wire.GroupMessage raise @crypto.SignalError
+pub fn Sender::new(Bytes, &@crypto.CryptoRng) -> Self raise @crypto.SignalError
+pub fn Sender::rotate(Self, &@crypto.CryptoRng) -> Unit raise @crypto.SignalError
+
+// Type aliases
+
+// Traits

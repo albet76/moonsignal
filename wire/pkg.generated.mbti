@@ -13,6 +13,8 @@ pub fn encode_public(Bytes) -> Bytes raise @crypto.SignalError
 
 pub let encrypted_header_size : Int32
 
+pub let group_id_size : Int32
+
 pub let max_ciphertext : Int32
 
 pub let wire_version : Byte
@@ -20,6 +22,16 @@ pub let wire_version : Byte
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct GroupMessage {
+  group_id : Bytes
+  body : SignalMessage
+  signature : Bytes
+}
+pub fn GroupMessage::decode(Bytes) -> Self raise @crypto.SignalError
+pub fn GroupMessage::encode(Self) -> Bytes raise @crypto.SignalError
+pub fn GroupMessage::signing_input(Self) -> Bytes raise @crypto.SignalError
+
 #derive(Eq, @debug.Debug)
 pub(all) struct HeaderMessage {
   encrypted_header : Bytes
@@ -71,6 +83,17 @@ pub fn SafetyNumber::display(Self) -> String
 pub fn SafetyNumber::matches_scan(Self, Bytes) -> Bool raise @crypto.SignalError
 pub fn SafetyNumber::new(Bytes, Bytes, Bytes, Bytes) -> Self raise @crypto.SignalError
 pub fn SafetyNumber::scan_payload(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SenderKeyDistribution {
+  group_id : Bytes
+  epoch : Int32
+  index : Int32
+  chain : Bytes
+  signing : Bytes
+}
+pub fn SenderKeyDistribution::decode(Bytes) -> Self raise @crypto.SignalError
+pub fn SenderKeyDistribution::encode(Self) -> Bytes raise @crypto.SignalError
 
 #derive(Eq, @debug.Debug)
 pub(all) struct SignalHeader {

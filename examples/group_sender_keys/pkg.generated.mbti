@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "albet76/moonsignal/examples/group_sender_keys"
+
+// Values
+
+// Errors
+
+// Types and methods
+type DemoRng
+
+// Type aliases
+
+// Traits
