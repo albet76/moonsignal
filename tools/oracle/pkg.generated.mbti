@@ -8,6 +8,8 @@ package "albet76/moonsignal/tools/oracle"
 // Types and methods
 type FixtureRng
 
+type GroupFixtureRng
+
 // Type aliases
 
 // Traits
