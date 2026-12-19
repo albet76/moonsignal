@@ -61,11 +61,40 @@ FIPS 203 ML-KEM-1024 profile. These choices limit transport interoperability
 to peers using the same MoonSignal profile. Safety Number display and scan
 bytes are compared with Signal's official implementation.
 
-The three-platform CI validates all four backends, executable examples, independent
-test vectors and deterministic delivery scenarios. The separate
-Node oracle pins `@signalapp/libsignal-client` for XEdDSA verification, exact
-Safety Number results and normalized group delivery outcomes. See the
-[test vector sources](testdata/vectors/SOURCES.md).
+### Reproduce the checks
+
+The Linux, macOS and Windows jobs build and test all four backends. The suite
+includes 1,000 deterministic delivery scenarios in two tests. The first runs
+200 seeded scripts with loss, reordered packets, replays and changed tags.
+The second reorders 12 encrypted-header messages in 800 distinct ways, restarts
+the receiver between deliveries and compares its final snapshot with in-order
+delivery. Every possible restart position between messages is exercised.
+
+Run these commands from a checkout to reproduce the Wasm GC coverage report
+and the independent comparisons. The latter require Node.js 24 with ML-KEM
+support and use the locked dependencies under `tools/oracle`.
+
+```sh
+moon test --target wasm-gc --deny-warn --enable-coverage
+moon coverage report -f full_summary
+npm ci --prefix tools/oracle --ignore-scripts
+npm test --prefix tools/oracle
+```
+
+The Linux job requires at least 95% of instrumented points across the eight
+library packages combined. It checks for missing source files and reports
+the numerator and denominator in the job summary. The raw MoonBit total
+also includes the separately executed examples and oracle binaries.
+
+| Comparison | Independent check |
+| --- | --- |
+| Signatures and Safety Numbers | Official libsignal checks both XEdDSA fixtures and matches the display and binary scan results. |
+| X3DH and PQXDH | For two classic and four hybrid configurations, libsignal performs X25519 and Node/OpenSSL handles ML-KEM decapsulation and HKDF. The oracle compares identity bytes and derived secret digests. |
+| Ratchet frames | Node/OpenSSL independently reconstructs ten consecutive MoonSignal frames, including ciphertext, counters and tags. |
+| Sender Keys | The official implementation and MoonSignal agree on delivery order, plaintexts and membership outcomes after rotation. |
+
+See the [test vector sources](testdata/vectors/SOURCES.md) for fixed inputs
+and the scope of each comparison.
 
 XEdDSA signing currently uses variable-time BigInt arithmetic. The library is
 intended for evaluation and integration work. Production use requires hardened

@@ -8,8 +8,10 @@
 - Added 60-digit Safety Numbers and version 2 scan payloads.
 - Added Sender Keys group distribution, bounded out-of-order delivery and
   membership rotation.
-- Added a pinned official libsignal oracle, published-profile ML-KEM vector,
-  200 seeded delivery scenarios, executable docs and protocol benchmarks.
+- Added independent libsignal and OpenSSL checks for handshakes, ratchet
+  frames, identity verification and group delivery, plus an ML-KEM vector.
+- Added 200 classic delivery scenarios, 800 encrypted-header restart schedules,
+  executable docs, protocol benchmarks and a 95% library coverage check.
 
 ## 0.1.0
 
