@@ -60,7 +60,8 @@ jobs:
           moon fmt --check
           moon info
           git diff --exit-code
-          test -z "$(git ls-files --others --exclude-standard -- ':(glob)**/pkg.generated.mbti')'
+          pending_interfaces=$(git ls-files --others --exclude-standard -- ':(glob)**/pkg.generated.mbti')
+          test -z "$pending_interfaces"
       - name: Check release archive and private-file exclusions
         if: runner.os == 'Linux'
         shell: bash
