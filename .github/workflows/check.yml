@@ -60,6 +60,18 @@ jobs:
           moon fmt --check
           moon info
           git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard -- ':(glob)**/pkg.generated.mbti')'
+      - name: Check release archive and private-file exclusions
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          moon package --list > "$RUNNER_TEMP/moonsignal-package-files"
+          git -c core.quotePath=false ls-files > "$RUNNER_TEMP/moonsignal-tracked-files"
+          if grep -Ei '(^|/)(plan\.md|[^/]*(计划书|申报书)[^/]*|node_modules)(/|$)' \
+              "$RUNNER_TEMP/moonsignal-package-files" "$RUNNER_TEMP/moonsignal-tracked-files"; then
+            exit 1
+          fi
+          moon package
 
   libsignal-oracle:
     runs-on: ubuntu-latest

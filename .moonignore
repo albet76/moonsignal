@@ -1,0 +1,9 @@
+/_build/
+/target/
+/.mooncakes/
+/.local/
+/tools/oracle/
+**/node_modules/
+/plan.md
+/*计划书*
+/*申报书*
