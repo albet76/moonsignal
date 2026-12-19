@@ -106,6 +106,17 @@ pub fn initiate(
   bundle : @wire.PreKeyBundle,
   rng : &@crypto.CryptoRng,
 ) -> (X3dhOutput, @wire.PreKeyMessage) raise @crypto.SignalError {
+  let (material, message) = initiate_material(identity, bundle, rng)
+  (finish(material, identity.public, bundle.identity), message)
+}
+
+///|
+/// Supplies the ordered DH outputs to a higher-level handshake KDF.
+pub fn initiate_material(
+  identity : @crypto.DhKeyPair,
+  bundle : @wire.PreKeyBundle,
+  rng : &@crypto.CryptoRng,
+) -> (Bytes, @wire.PreKeyMessage) raise @crypto.SignalError {
   guard bundle.signed.id >= 0 else { raise @crypto.InvalidPreKey }
   let signed = @wire.encode_public(bundle.signed.key)
   guard @crypto.xeddsa_verify(bundle.identity, signed, bundle.signature) else {
@@ -128,7 +139,7 @@ pub fn initiate(
     signed_id: bundle.signed.id,
     one_time_id,
   }
-  (finish(material, identity.public, bundle.identity), message)
+  (material, message)
 }
 
 ///|
@@ -138,15 +149,23 @@ pub fn ResponderKeys::respond(
   self : ResponderKeys,
   message : @wire.PreKeyMessage,
 ) -> X3dhOutput raise @crypto.SignalError {
+  finish(self.respond_material(message), message.identity, self.identity.public)
+}
+
+///|
+/// Supplies the ordered DH outputs to a higher-level handshake KDF.
+pub fn ResponderKeys::respond_material(
+  self : ResponderKeys,
+  message : @wire.PreKeyMessage,
+) -> Bytes raise @crypto.SignalError {
   guard message.signed_id == self.signed_id else { raise @crypto.InvalidPreKey }
   let dh = self.signed_key.agree(message.identity) +
     self.identity.agree(message.ephemeral) +
     self.signed_key.agree(message.ephemeral)
-  let material = match message.one_time_id {
+  match message.one_time_id {
     None => dh
     Some(id) => dh + self.lookup(id).agree(message.ephemeral)
   }
-  finish(material, message.identity, self.identity.public)
 }
 
 ///|
@@ -159,4 +178,18 @@ pub fn ResponderKeys::consume_one_time(
     ignore(self.lookup(id))
     self.one_time.remove(id)
   }
+}
+
+///|
+/// Sign an encoded ML-KEM-1024 prekey with the responder identity.
+pub fn ResponderKeys::sign_kem_prekey(
+  self : ResponderKeys,
+  encoded : Bytes,
+  rng : &@crypto.CryptoRng,
+) -> Bytes raise @crypto.SignalError {
+  guard encoded.length() == 1 + @crypto.mlkem1024_public_size &&
+    encoded[0] == b'\x06' else {
+    raise @crypto.InvalidPreKey
+  }
+  @crypto.xeddsa_sign(self.identity, encoded, rng)
 }

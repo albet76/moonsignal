@@ -4,5 +4,6 @@ import {
   "moonbitstack/mooncrypt/kdf/hkdf",
   "moonbitstack/mooncrypt/kex/x25519",
   "moonbitstack/mooncrypt/mac/hmac",
+  "moonbitstack/mooncrypt/pq/mlkem",
   "moonbitstack/mooncrypt/spec",
 }

@@ -22,6 +22,8 @@ pub using @session {type InitialMessage}
 
 pub using @session {type MemoryStore}
 
+pub using @session {type PqInitialMessage}
+
 pub using @wire {type PreKeyBundle}
 
 pub using @x3dh {type ResponderKeys}

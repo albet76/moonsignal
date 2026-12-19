@@ -14,7 +14,15 @@ pub fn ct_eq(Bytes, Bytes) -> Bool
 
 pub fn hkdf_sha256(Bytes, Bytes, Bytes, Int32) -> Bytes raise SignalError
 
+pub fn hkdf_sha512(Bytes, Bytes, Bytes, Int32) -> Bytes raise SignalError
+
 pub fn hmac_sha256(Bytes, Bytes) -> Bytes
+
+pub let mlkem1024_ciphertext_size : Int32
+
+pub fn mlkem1024_encapsulate(Bytes, &CryptoRng) -> (Bytes, Bytes) raise SignalError
+
+pub let mlkem1024_public_size : Int32
 
 pub fn random_bytes(&CryptoRng, Int32) -> Bytes raise SignalError
 
@@ -56,6 +64,14 @@ pub fn DhKeyPair::agree(Self, Bytes) -> Bytes raise SignalError
 pub fn DhKeyPair::from_secret(Bytes) -> Self raise SignalError
 pub fn DhKeyPair::generate(&CryptoRng) -> Self raise SignalError
 pub fn DhKeyPair::secret(Self) -> Bytes
+
+pub struct MlKem1024KeyPair {
+  public : Bytes
+  // private fields
+}
+pub fn MlKem1024KeyPair::decapsulate(Self, Bytes) -> Bytes raise SignalError
+pub fn MlKem1024KeyPair::from_seed(Bytes) -> Self raise SignalError
+pub fn MlKem1024KeyPair::generate(&CryptoRng) -> Self raise SignalError
 
 // Type aliases
 

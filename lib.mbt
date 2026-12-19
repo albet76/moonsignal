@@ -4,6 +4,7 @@ pub using @crypto {type DhKeyPair, type SignalError, trait CryptoRng}
 ///|
 pub using @session {
   type InitialMessage,
+  type PqInitialMessage,
   type Session,
   type MemoryStore,
   trait Store,

@@ -1,0 +1,54 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "albet76/moonsignal/pqxdh"
+
+import {
+  "albet76/moonsignal/crypto",
+  "albet76/moonsignal/wire",
+  "albet76/moonsignal/x3dh",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn initiate(@crypto.DhKeyPair, Bundle, &@crypto.CryptoRng) -> (Handshake, Initial) raise @crypto.SignalError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Bundle {
+  curve : @wire.PreKeyBundle
+  key_id : Int32
+  public_key : Bytes
+  signature : Bytes
+}
+pub fn Bundle::decode(Bytes) -> Self raise @crypto.SignalError
+pub fn Bundle::encode(Self) -> Bytes raise @crypto.SignalError
+
+#derive(Eq, @debug.Debug)
+pub struct Handshake {
+  secret : Bytes
+  associated_data : Bytes
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Initial {
+  prekey : @wire.PreKeyMessage
+  key_id : Int32
+  ciphertext : Bytes
+}
+pub fn Initial::decode(Bytes) -> Self raise @crypto.SignalError
+pub fn Initial::encode(Self) -> Bytes raise @crypto.SignalError
+
+pub struct ResponderKeys {
+  // private fields
+}
+pub fn ResponderKeys::add_one_time(Self, Int32, &@crypto.CryptoRng) -> Unit raise @crypto.SignalError
+pub fn ResponderKeys::bundle(Self, Int32?, Int32?) -> Bundle raise @crypto.SignalError
+pub fn ResponderKeys::consume_one_time(Self, Initial) -> Unit raise @crypto.SignalError
+pub fn ResponderKeys::new(@x3dh.ResponderKeys, Int32, &@crypto.CryptoRng) -> Self raise @crypto.SignalError
+pub fn ResponderKeys::respond(Self, Initial) -> Handshake raise @crypto.SignalError
+pub fn ResponderKeys::signed_curve_key(Self) -> @crypto.DhKeyPair
+
+// Type aliases
+
+// Traits

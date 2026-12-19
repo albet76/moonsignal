@@ -3,6 +3,7 @@ package "albet76/moonsignal/session"
 
 import {
   "albet76/moonsignal/crypto",
+  "albet76/moonsignal/pqxdh",
   "albet76/moonsignal/wire",
   "albet76/moonsignal/x3dh",
   "moonbitlang/core/debug",
@@ -29,15 +30,25 @@ pub fn MemoryStore::new() -> Self
 pub fn MemoryStore::save(Self, String, Session) -> Unit
 pub impl Store for MemoryStore
 
+#derive(Eq, @debug.Debug)
+pub(all) struct PqInitialMessage {
+  prekey : @pqxdh.Initial
+  body : @wire.SignalMessage
+}
+pub fn PqInitialMessage::decode(Bytes) -> Self raise @crypto.SignalError
+pub fn PqInitialMessage::encode(Self) -> Bytes raise @crypto.SignalError
+
 pub struct Session {
   // private fields
 }
 pub fn Session::accept(@x3dh.ResponderKeys, Bytes, InitialMessage, &@crypto.CryptoRng) -> (Self, Bytes) raise @crypto.SignalError
+pub fn Session::accept_pq(@pqxdh.ResponderKeys, Bytes, PqInitialMessage, &@crypto.CryptoRng) -> (Self, Bytes) raise @crypto.SignalError
 pub fn Session::decrypt(Self, @wire.SignalMessage, &@crypto.CryptoRng) -> Bytes raise @crypto.SignalError
 pub fn Session::encrypt(Self, Bytes) -> @wire.SignalMessage raise @crypto.SignalError
 pub fn Session::restore(Bytes) -> Self raise @crypto.SignalError
 pub fn Session::snapshot(Self) -> Bytes raise @crypto.SignalError
 pub fn Session::start(@crypto.DhKeyPair, Bytes, @wire.PreKeyBundle, Bytes, &@crypto.CryptoRng) -> (Self, InitialMessage) raise @crypto.SignalError
+pub fn Session::start_pq(@crypto.DhKeyPair, Bytes, @pqxdh.Bundle, Bytes, &@crypto.CryptoRng) -> (Self, PqInitialMessage) raise @crypto.SignalError
 
 // Type aliases
 
