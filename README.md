@@ -11,7 +11,7 @@ From the root of an existing MoonBit module, install
 [MoonSignal from Mooncakes](https://mooncakes.io/docs/albet76/moonsignal).
 
 ```sh
-moon add albet76/moonsignal@0.2.0
+moon add albet76/moonsignal@0.2.1
 ```
 
 Import `albet76/moonsignal` for the session API. The

@@ -10,7 +10,7 @@ predictable test bytes. Never use `ExampleRng` for real keys.
 From the root of an existing MoonBit module, run the following command.
 
 ```sh
-moon add albet76/moonsignal@0.2.0
+moon add albet76/moonsignal@0.2.1
 ```
 
 The examples are tested with `moonc 1.0.0-rc3`. To work from a checkout,

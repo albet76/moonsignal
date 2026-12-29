@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1
+
+- Use opaque declarations for ten state and key types under MoonBit rc3.
+  Their fields remain private and their public methods keep the same signatures.
+- Pin the rc3 compiler in CI and test debug and release builds on Wasm,
+  Wasm GC, JavaScript and Native across Linux, macOS and Windows.
+- Include runnable installation instructions, example output and updated
+  Wasm benchmark measurements. The message and snapshot formats are unchanged.
+
 ## 0.2.0
 
 - Added PQXDH with FIPS 203 ML-KEM-1024, one-time and fallback prekeys, and
