@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "albet76/moonsignal/wire"
 
 import {
@@ -67,18 +67,14 @@ pub(all) struct PublicPreKey {
   key : Bytes
 }
 
-pub struct Reader {
-  // private fields
-}
+type Reader
 pub fn Reader::byte(Self) -> Byte raise @crypto.SignalError
 pub fn Reader::counter(Self) -> Int32 raise @crypto.SignalError
 pub fn Reader::finish(Self) -> Unit raise @crypto.SignalError
 pub fn Reader::new(Bytes) -> Self
 pub fn Reader::take(Self, Int32) -> Bytes raise @crypto.SignalError
 
-pub struct SafetyNumber {
-  // private fields
-}
+type SafetyNumber
 pub fn SafetyNumber::display(Self) -> String
 pub fn SafetyNumber::matches_scan(Self, Bytes) -> Bool raise @crypto.SignalError
 pub fn SafetyNumber::new(Bytes, Bytes, Bytes, Bytes) -> Self raise @crypto.SignalError

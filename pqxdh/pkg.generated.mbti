@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "albet76/moonsignal/pqxdh"
 
 import {
@@ -39,9 +39,7 @@ pub(all) struct Initial {
 pub fn Initial::decode(Bytes) -> Self raise @crypto.SignalError
 pub fn Initial::encode(Self) -> Bytes raise @crypto.SignalError
 
-pub struct ResponderKeys {
-  // private fields
-}
+type ResponderKeys
 pub fn ResponderKeys::add_one_time(Self, Int32, &@crypto.CryptoRng) -> Unit raise @crypto.SignalError
 pub fn ResponderKeys::bundle(Self, Int32?, Int32?) -> Bundle raise @crypto.SignalError
 pub fn ResponderKeys::consume_one_time(Self, Initial) -> Unit raise @crypto.SignalError

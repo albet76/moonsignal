@@ -6,12 +6,12 @@ pub struct X3dhOutput {
 }
 
 ///|
-pub struct ResponderKeys {
-  priv identity : @crypto.DhKeyPair
-  priv signed_id : Int32
-  priv signed_key : @crypto.DhKeyPair
-  priv signature : Bytes
-  priv one_time : Map[Int32, @crypto.DhKeyPair]
+struct ResponderKeys {
+  identity : @crypto.DhKeyPair
+  signed_id : Int32
+  signed_key : @crypto.DhKeyPair
+  signature : Bytes
+  one_time : Map[Int32, @crypto.DhKeyPair]
 }
 
 ///|

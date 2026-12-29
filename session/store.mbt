@@ -5,8 +5,8 @@ pub(open) trait Store {
 }
 
 ///|
-pub struct MemoryStore {
-  priv sessions : Map[String, Session]
+struct MemoryStore {
+  sessions : Map[String, Session]
 }
 
 ///|

@@ -1,10 +1,10 @@
 ///|
-pub struct Sender {
-  priv group_id : Bytes
-  priv mut epoch : Int32
-  priv mut index : Int32
-  priv mut chain : Bytes
-  priv mut signing : @crypto.DhKeyPair
+struct Sender {
+  group_id : Bytes
+  mut epoch : Int32
+  mut index : Int32
+  mut chain : Bytes
+  mut signing : @crypto.DhKeyPair
 }
 
 ///|
@@ -90,13 +90,13 @@ pub fn Sender::encrypt(
 }
 
 ///|
-pub struct Receiver {
-  priv group_id : Bytes
-  priv mut epoch : Int32
-  priv mut index : Int32
-  priv mut chain : Bytes
-  priv mut signing : Bytes
-  priv mut skipped : Map[Int32, Bytes]
+struct Receiver {
+  group_id : Bytes
+  mut epoch : Int32
+  mut index : Int32
+  mut chain : Bytes
+  mut signing : Bytes
+  mut skipped : Map[Int32, Bytes]
 }
 
 ///|

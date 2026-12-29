@@ -15,9 +15,9 @@ priv struct CoreState {
 }
 
 ///|
-pub struct RatchetState {
-  priv mut core : CoreState
-  priv skipped : Map[SkippedKeyId, Bytes]
+struct RatchetState {
+  mut core : CoreState
+  skipped : Map[SkippedKeyId, Bytes]
 }
 
 ///|

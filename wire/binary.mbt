@@ -3,9 +3,9 @@
 pub let wire_version : Byte = 1
 
 ///|
-pub struct Reader {
-  priv input : Bytes
-  priv mut offset : Int32
+struct Reader {
+  input : Bytes
+  mut offset : Int32
 }
 
 ///|

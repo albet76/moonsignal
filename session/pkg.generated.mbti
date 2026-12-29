@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "albet76/moonsignal/session"
 
 import {
@@ -22,9 +22,7 @@ pub(all) struct InitialMessage {
 pub fn InitialMessage::decode(Bytes) -> Self raise @crypto.SignalError
 pub fn InitialMessage::encode(Self) -> Bytes raise @crypto.SignalError
 
-pub struct MemoryStore {
-  // private fields
-}
+type MemoryStore
 pub fn MemoryStore::load(Self, String) -> Session raise @crypto.SignalError
 pub fn MemoryStore::new() -> Self
 pub fn MemoryStore::save(Self, String, Session) -> Unit
@@ -38,9 +36,7 @@ pub(all) struct PqInitialMessage {
 pub fn PqInitialMessage::decode(Bytes) -> Self raise @crypto.SignalError
 pub fn PqInitialMessage::encode(Self) -> Bytes raise @crypto.SignalError
 
-pub struct Session {
-  // private fields
-}
+type Session
 pub fn Session::accept(@x3dh.ResponderKeys, Bytes, InitialMessage, &@crypto.CryptoRng) -> (Self, Bytes) raise @crypto.SignalError
 pub fn Session::accept_pq(@pqxdh.ResponderKeys, Bytes, PqInitialMessage, &@crypto.CryptoRng) -> (Self, Bytes) raise @crypto.SignalError
 pub fn Session::decrypt(Self, @wire.SignalMessage, &@crypto.CryptoRng) -> Bytes raise @crypto.SignalError

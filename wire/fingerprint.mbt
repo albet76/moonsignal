@@ -5,9 +5,9 @@ let scan_prefix : Bytes = b"\x08\x02\x12\x22\x0a\x20"
 let scan_remote : Bytes = b"\x1a\x22\x0a\x20"
 
 ///|
-pub struct SafetyNumber {
-  priv own : Bytes
-  priv remote : Bytes
+struct SafetyNumber {
+  own : Bytes
+  remote : Bytes
 }
 
 ///|

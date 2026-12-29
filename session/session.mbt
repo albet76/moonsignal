@@ -37,9 +37,9 @@ pub fn InitialMessage::decode(
 }
 
 ///|
-pub struct Session {
-  priv associated_data : Bytes
-  priv ratchet : @ratchet.RatchetState
+struct Session {
+  associated_data : Bytes
+  ratchet : @ratchet.RatchetState
 }
 
 ///|

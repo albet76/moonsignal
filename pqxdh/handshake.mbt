@@ -104,11 +104,11 @@ priv struct SignedKem {
 }
 
 ///|
-pub struct ResponderKeys {
-  priv curve : @x3dh.ResponderKeys
-  priv fallback_id : Int32
-  priv fallback : SignedKem
-  priv one_time : Map[Int32, SignedKem]
+struct ResponderKeys {
+  curve : @x3dh.ResponderKeys
+  fallback_id : Int32
+  fallback : SignedKem
+  one_time : Map[Int32, SignedKem]
 }
 
 ///|

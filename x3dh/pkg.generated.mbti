@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "albet76/moonsignal/x3dh"
 
 import {
@@ -15,9 +15,7 @@ pub fn initiate_material(@crypto.DhKeyPair, @wire.PreKeyBundle, &@crypto.CryptoR
 // Errors
 
 // Types and methods
-pub struct ResponderKeys {
-  // private fields
-}
+type ResponderKeys
 pub fn ResponderKeys::add_one_time(Self, Int32, @crypto.DhKeyPair) -> Unit raise @crypto.SignalError
 pub fn ResponderKeys::bundle(Self, Int32?) -> @wire.PreKeyBundle raise @crypto.SignalError
 pub fn ResponderKeys::consume_one_time(Self, @wire.PreKeyMessage) -> Unit raise @crypto.SignalError

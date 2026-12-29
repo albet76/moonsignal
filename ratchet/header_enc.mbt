@@ -5,12 +5,12 @@ let header_snapshot_version : Bytes = b"MRH\x01"
 let header_padding : Bytes = b"\x05\x05\x05\x05\x05"
 
 ///|
-pub struct HeaderRatchet {
-  priv state : RatchetState
-  priv mut sending_header : Bytes?
-  priv mut receiving_header : Bytes?
-  priv mut next_sending_header : Bytes
-  priv mut next_receiving_header : Bytes
+struct HeaderRatchet {
+  state : RatchetState
+  mut sending_header : Bytes?
+  mut receiving_header : Bytes?
+  mut next_sending_header : Bytes
+  mut next_receiving_header : Bytes
 }
 
 ///|
