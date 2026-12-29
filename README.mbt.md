@@ -7,11 +7,17 @@ predictable test bytes. Never use `ExampleRng` for real keys.
 
 ## Try it in another module
 
-For the published release, run `moon add albet76/moonsignal@0.2.0` from your
-module. To try a checkout before publication, put `consumer` and `moonsignal`
-side by side, write `members = ["consumer", "moonsignal"]` in their parent's
-`moon.work` and add `import { "albet76/moonsignal@0.2.0" }` to the consumer's
-`moon.mod`. In an empty consumer package, put the following imports in `moon.pkg`.
+From the root of an existing MoonBit module, run the following command.
+
+```sh
+moon add albet76/moonsignal@0.2.0
+```
+
+The examples are tested with `moonc 1.0.0-rc3`. To work from a checkout,
+see the [repository guide](https://github.com/albet76/moonsignal#run-the-examples)
+for runnable chat and group examples with their expected output.
+
+In an empty consumer package, put these imports in `moon.pkg`.
 
 ```moon.pkg
 import {
